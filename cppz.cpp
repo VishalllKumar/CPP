@@ -1797,3 +1797,506 @@
 //     cout << "Time in hours = " << hours << " hours" << endl;
 //     return 0;
 // }
+
+// example 3:
+// #include<iostream>
+// using namespace std;
+// class Distance{
+//     int m;
+//     public:
+//     Distance(int m)
+//     {
+//         this->m = m;
+//     }
+//     Distance operator +(Distance d)
+//     {
+//         Distance temp(0);
+//         temp.m = m + d.m;
+//         return temp;
+//     }
+//     void display()
+//     {
+//         cout<<m<<endl;
+//     }
+// };
+
+// int main()
+// {
+    
+//     Distance d1(10);
+//     Distance d2(20);
+//     Distance d3(30);
+//     d1.display();
+//     int a = d1;
+//     cout<<a;
+// }
+
+// dynamic memory allocation :
+
+// #include<iostream>
+// using namespace std;
+// class Student{
+//     public:
+//     int *marks;
+//     Student(int m)
+//     {
+//         marks = new int(m);
+//     }
+//     void display()
+//     {
+//         cout<<*marks;
+//     }
+// };
+// class Array{
+//     int *arr;
+//     int size;
+//     public:
+//     Array(int n)
+//     {
+//         size = n;
+//         arr = new int[size];
+//     }
+//     void input()
+//     {
+//         for(int i = 0; i < size; i++)
+//         {
+//             cout<<"Enter val: "<<endl;
+//             cin>>arr[i];
+//         }
+//     }
+//     void display()
+//     {
+//         for(int i = 0; i < size; i++)
+//         {
+//             cout<<"Val :: "<<arr[i]<<endl;
+//         }
+//     }
+//     ~Array()
+//     {
+//         delete[] arr;
+// }
+// };
+// int main()
+// {
+    // Student *s = new Student(20);
+    // s->display();
+    // int *p = new int(50);
+    // cout<<"Val :: "<<*p<<endl;
+    // cout<<"Address :: "<<p<<endl;
+    // delete p;
+    // int n;
+    // cin>>n;
+
+    // int *arr = new int[n];
+
+    // for(int i = 0; i < n; i++)
+    // {
+    //     cout<<"enter val: "<<endl;
+    //     cin>>arr[i];
+    // }
+    // for(int i = 0; i < n; i++)
+    // {
+    //     cout<<"Val :: "<<arr[i]<<endl;
+    // }
+    // delete[] arr;
+    // Array nums(5);
+    // nums.input();
+    // nums.display();
+    // int *ptr = new int[1000000000000];
+    
+//     int *ptr = NULL;
+//     for(int i = 0 ; i<5 ; i++)
+//     {
+//         ptr = new int(i);
+//         cout<<*ptr<<endl;
+//         delete ptr;
+//     }
+//     cout<<*ptr<<endl;
+//     delete ptr;
+// }
+
+// compile time polymorphism :)
+// Overloading functions 
+
+// #include<iostream>
+// using namespace std;
+// class shape{
+//     public:
+//     virtual void draw()
+//     {
+//         cout<<"Drawing shape"<<endl;
+//     }
+
+// };
+// class circle:public shape{
+//     void draw()
+//     {
+//         cout<<"Drawing the circle"<<endl;
+//     }
+// };
+// class rectangle:public shape{
+//     void draw()
+//     {
+//         cout<<"Drawing the rectangle"<<endl;
+//     }
+// };
+
+
+// int main()
+// {
+//     // shape *s = new circle();
+//     shape *s = new circle();
+//     s->draw();
+// }
+
+// VIRTUAL DESTRUCTOR:  a virtual destructor is a distructor that is made using virtual keyword . it ensures that when the derived class being deleted through a base class pointer, the derived class destructor is called first, followed by the base class destructor. 
+
+// #include<iostream>
+// using namespace std;
+// class parent{
+//     public:
+//     virtual ~parent()
+//     {
+//         cout<<"Parent destructor"<<endl;
+//     }
+// };
+// class child:public parent{
+//     public:
+//     ~child()
+//     {
+//         cout<<"Child destructor"<<endl;
+//     }
+// };
+
+// int main()
+// {
+//     // parent *p = new child();
+//     // delete p;
+//     child *c = new child();
+//     delete c;
+// }
+
+
+// ABSTRACTION : abstraction is a process of hiding the implementation details and showing only the functionality to the user. it helps to reduce complexity and increase efficiency.
+
+// ABSTRACR CLASS :- an abstract class is a class that cannot be instantiated and is designed to be inherited by other classes. it contains at least one pure virtual function, which is a function declared in the base class that has no implementation and must be overridden in derived classes. abstract classes are used to define interfaces and provide a common base for related classes, allowing for polymorphism and code reusability.
+
+// a pure virtual function are those function which dont have body ..
+
+
+
+// #include<iostream>
+// using namespace std;
+// class Base{
+//     public:
+//     virtual void show() =0;
+//     virtual void eat() =0;
+    
+// };
+// class animal{
+    
+//     public:
+//   virtual void sound() =0;
+//   virtual void eat() =0;
+// };
+// class dog:public animal{
+//     public:
+//   void sound(){
+//         cout<<"Dog barks"<<endl;
+//     }
+//     void eat(){
+//         cout<<"Dog eats dog food"<<endl;
+//     }
+// };
+// class cat:public animal{
+//     public:
+//     void sound(){
+//         cout<<"Meow!"<<endl;
+//     }
+//     void eat(){
+//         cout<<"Cat eats fish"<<endl;
+//     }
+// };
+// int main(){
+    // dog d;
+    // d.sound();
+    // cat c;
+    // c.sound();
+    // // Base *b = new Base();
+    // animal *d = new dog();
+    // d->sound();
+    // d->eat();
+    
+// }
+
+
+// #include <iostream>
+// using namespace std;
+// class shape{
+//     public:
+//     virtual void draw() = 0;
+// };
+// class circle: public shape{
+//     public:
+//     void draw(){
+//         cout<<"drawing circle"<<endl;
+//     }
+// };
+// class rectangle: public shape{
+//     public:
+//     void draw(){
+//         cout<<"drawing rectangle"<<endl;
+//     }
+// };
+// int main(){
+//     shape *s1 = new circle();
+//     s1->draw();
+//     shape *s2 = new rectangle();
+//     s2->draw();
+// }
+
+// EXCEPTION : an exception is a unexpected event or run time error that interupts the normal execution of a program.
+
+// #include <iostream>
+// using namespace std;
+// int main(){
+//     int a,b;
+//     cin>>a;
+//     cin>>b;
+
+//     int c = a/b;
+//     cout<<c<<endl;
+//     cout<<"hello"<<endl;
+//     cout<<20+60<<endl;
+// }
+
+// #include <iostream>
+// using namespace std;
+// int main()
+// {
+//     int a;
+//     int b;
+//     cin>>a;
+//     cout<<endl;
+//     cin>>b;
+//     int c;
+    
+//     try
+//     {
+//         if(b==0)
+//         {
+//             throw b;
+//         }
+//         c = a /  b;
+//         cout<<c<<endl;
+
+//     }
+//     catch(int b)
+//     {
+//         cout<<"exception occuring due to division by zero"<<endl;
+//     }
+    
+// }
+
+// #include <iostream>
+// using namespace std;
+// int main()
+// {
+//     int age;
+//     cout<<"Enter your age: ";
+//     cin>>age;
+//     try{
+//         if(age<18)
+//         {
+//             throw age;
+//         }
+//         cout<<"yes your age is right to vote"<<endl;
+//     }
+//     catch(int a)
+//     {
+//         cout<<"you can't vote because your age is "<<a<<endl;
+
+        
+//     }
+//     cout<<"hello"<<endl;
+// }
+
+// #include <iostream>
+// using namespace std;
+// int main()
+// {
+//   int marks;
+//     cout << "Enter your marks: ";
+//     cin >> marks;
+//     try{
+//         if(marks<0){
+//             throw marks;
+//         }
+//         else if(marks>100){
+//             throw "Marks cannot be greater than 100";
+//         }
+//         else{
+//             cout << "Your marks are: " << marks << endl;
+//         }
+// }
+// catch(int a){
+//     cout << "Exception caught: Marks cannot be negative" << endl;
+// }
+// catch(const char* msg){
+//     cout << "Exception caught: " << msg << endl;
+// }
+// }
+
+
+// #include <iostream>
+// using namespace std;
+
+// void swap(int &a, int &b)
+// {
+//     int temp;
+//     temp = a;
+//     a = b;
+//     b = temp;
+// }
+
+// int main()
+// {
+//     int a, b;
+
+//     cout << "Enter two numbers: ";
+//     cin >> a >> b;
+
+//     cout << "Before swapping:" << endl;
+//     cout << "a = " << a << endl;
+//     cout << "b = " << b << endl;
+
+//     swap(a, b);
+
+//     cout << "After swapping:" << endl;
+//     cout << "a = " << a << endl;
+//     cout << "b = " << b << endl;
+
+//     return 0;
+// }
+
+
+
+// #include <iostream>
+// using namespace std;
+
+// template <class T>
+// T sum(T arr[], int size)
+// {
+//     T total = 0;
+
+//     for (int i = 0; i < size; i++)
+//     {
+//         total = total + arr[i];
+//     }
+
+//     return total;
+// }
+
+// int main()
+// {
+//     int n;
+
+//     cout << " array size: ";
+//     cin >> n;
+
+//     int arr[100];
+
+//     cout << " array elements: ";
+
+
+//     for (int i = 0; i < n; i++)
+//     {
+//         cin >> arr[i];
+//     }
+
+//     cout << "Sum of array = " << sum(arr, n);
+
+//     return 0;
+// }
+
+// #include<iostream>
+// #include<algorithm>
+// using namespace std;
+// int main(){
+//     int arr[]={10,2,13,4,51,6};
+//     int n=sizeof(arr)/sizeof(arr[0]);
+
+    // sort(arr,arr+n);
+    // for(int n :arr){
+    //     cout<<n<<" ";
+    // }
+    // int key=4;
+    // int *ptr = find(arr,arr+n,key);
+    // if(ptr != arr+n){
+    //     cout<<"Found"<<endl;
+    // }else{
+    //     cout<<"not found";
+    // }
+    // cout<<*ptr;
+    
+// }
+
+
+
+
+
+
+// an interator is an object that allows you to traverse through the elements of a container (like arrays, vectors, lists, etc.) in a sequential manner. It provides a way to access the elements of a collection without exposing the underlying representation of the container. Iterators are commonly used in C++ Standard Template Library (STL) to work with various data structures.
+
+// #include <iostream>
+// #include <vector>
+// using namespace std;
+// int main() {
+//     vector<int> v = {1, 2, 3, 4, 5};
+//     vector<int>::iterator it;
+//     for (it = v.begin(); it != v.end(); ++it) {
+//         cout << *it << " "; 
+//     }
+//     cout << endl;
+//     return 0;
+// }
+
+
+// #include<iostream>
+// #include<vector>
+// using namespace std;
+// class Graph{
+//     int V;
+//     vector<vector<int>> adj;
+//     public:
+//     Graph(int v ){
+//         V = v;
+//         adj.resize(V, vector<int>(V,0));
+//     }
+//     void addEdge(int u,int v){
+//         adj[u][v] = 1;
+//         adj[v][u] = 1;
+//     }
+//     void display(){
+//         for(int i=0;i<V;i++){
+//             for(int j=0;j<V;j++){
+//                 cout<<adj[i][j]<<" ";
+//             }
+//             cout<<endl;
+//         }
+//     }
+// };
+
+// int main()
+// {
+//     Graph g(5);
+//     g.addEdge(1,2);
+//     g.addEdge(2,3);
+//     g.addEdge(3,4);
+//     g.addEdge(4,5);
+//     g.addEdge(5,1);
+//     g.display();
+// }
+
+
+
